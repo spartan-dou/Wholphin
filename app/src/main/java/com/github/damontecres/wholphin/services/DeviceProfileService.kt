@@ -51,6 +51,7 @@ class DeviceProfileService
                             maxBitrate = prefs.maxBitrate.toInt(),
                             overrides = prefs.overrides,
                             experimental = appPrefs.experimentalPreferences,
+                            displayHdrTypes = mediaCodecCapabilitiesTest.getDisplayHdrTypes(),
                             jellyfinTenEleven =
                                 serverVersion != null && serverVersion >= ServerVersion(10, 11, 0),
                         )
@@ -79,6 +80,7 @@ class DeviceProfileService
                                 directPlayInvalidDolbyVision =
                                     appPrefs.experimentalPreferences.enabled { directPlayInvalidDolbyVision },
                                 jellyfinTenEleven = newConfig.jellyfinTenEleven,
+                                displayHdrTypes = newConfig.displayHdrTypes,
                             )
                     }
                     this@DeviceProfileService.deviceProfile!!
@@ -93,5 +95,6 @@ data class DeviceProfileConfiguration(
     val maxBitrate: Int,
     val overrides: PlaybackOverrides,
     val experimental: ExperimentalPreferences,
+    val displayHdrTypes: Set<Int>?,
     val jellyfinTenEleven: Boolean,
 )
