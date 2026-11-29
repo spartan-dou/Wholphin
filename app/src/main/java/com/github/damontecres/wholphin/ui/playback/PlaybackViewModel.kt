@@ -1164,6 +1164,11 @@ class PlaybackViewModel
                                 }
 
                                 prefs.showNextUpWhen != ShowNextUpWhen.NEXT_UP_NEVER -> {
+                                    val showDelay = prefs.nextUpShowDelaySeconds
+                                    if (showDelay > 0) {
+                                        Timber.v("Waiting ${showDelay}s before showing next up")
+                                        delay(showDelay.seconds)
+                                    }
                                     Timber.v("Setting next up to ${nextItem.id}")
                                     _state.update { it.copy(nextUp = nextItem.item) }
                                 }

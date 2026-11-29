@@ -268,6 +268,28 @@ sealed interface AppPreference<Pref, T> {
                 summaryOff = R.string.disabled,
             )
 
+        val NextUpShowDelay =
+            AppSliderPreference<AppPreferences>(
+                title = R.string.next_up_show_delay,
+                defaultValue = 3,
+                min = 0,
+                max = 10,
+                interval = 1,
+                getter = { it.playbackPreferences.nextUpShowDelaySeconds },
+                setter = { prefs, value ->
+                    prefs.updatePlaybackPreferences { nextUpShowDelaySeconds = value }
+                },
+                summarizer = { value ->
+                    if (value == null) {
+                        ""
+                    } else if (value == 0L) {
+                        WholphinApplication.instance.getString(R.string.immediate)
+                    } else {
+                        "${value}s"
+                    }
+                },
+            )
+
         val SkipBackOnResume =
             AppSliderPreference<AppPreferences>(
                 title = R.string.skip_back_on_resume_preference,
@@ -1203,6 +1225,7 @@ val basicPreferences =
             preferences =
                 listOf(
                     AppPreference.ShowNextUpTiming,
+                    AppPreference.NextUpShowDelay,
                     AppPreference.AutoPlayNextUp,
                     AppPreference.AutoPlayNextDelay,
                     AppPreference.PassOutProtection,

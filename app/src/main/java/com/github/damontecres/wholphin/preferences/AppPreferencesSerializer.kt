@@ -56,6 +56,7 @@ class AppPreferencesSerializer
                                 resolutionSwitching = AppPreference.ResolutionSwitching.defaultValue
                                 cinemaMode = AppPreference.CinemaMode.defaultValue
                                 dpadSeekMode = AppPreference.DpadSeekModePref.defaultValue
+                                nextUpShowDelaySeconds = AppPreference.NextUpShowDelay.defaultValue
 
                                 overrides =
                                     PlaybackOverrides

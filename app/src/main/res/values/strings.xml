@@ -326,6 +326,7 @@
     <string name="advanced_ui">Advanced UI</string>
     <string name="app_theme">Application Theme</string>
     <string name="auto_check_for_updates">Automatically check for updates</string>
+    <string name="next_up_show_delay">Delay before showing next up</string>
     <string name="auto_play_next_delay">Delay before playing next up</string>
     <string name="auto_play_next">Auto play next up</string>
     <string name="check_for_updates">Check for updates</string>

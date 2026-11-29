@@ -94,6 +94,7 @@ message PlaybackPreferences {
   string external_player = 24;
   bool cinema_mode = 25;
   DpadSeekMode dpad_seek_mode = 26;
+  int64 next_up_show_delay_seconds = 27;
 }
 
 enum DpadSeekMode {
