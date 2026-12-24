@@ -137,7 +137,9 @@ class PlayExternalViewModel
                                         navigationManager.goBack()
                                         return@launchDefault
                                     }
-                                    r.playlist.items.first().withPlaybackDetails(api)
+                                    r.playlist.items
+                                        .first()
+                                        .withPlaybackDetails(api)
                                 }
                             }
                         } else {

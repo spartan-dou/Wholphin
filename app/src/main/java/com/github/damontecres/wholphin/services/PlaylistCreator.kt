@@ -25,9 +25,9 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import org.jellyfin.sdk.api.client.ApiClient
 import org.jellyfin.sdk.api.client.exception.InvalidStatusException
+import org.jellyfin.sdk.api.client.extensions.libraryApi
 import org.jellyfin.sdk.api.client.extensions.playlistApi
 import org.jellyfin.sdk.api.client.extensions.showApi
-import org.jellyfin.sdk.api.client.extensions.userLibraryApi
 import org.jellyfin.sdk.api.client.extensions.videoApi
 import org.jellyfin.sdk.model.api.BaseItemDto
 import org.jellyfin.sdk.model.api.BaseItemKind
@@ -443,7 +443,7 @@ class PlaylistCreator
  */
 suspend fun PlaylistItem.withPlaybackDetails(api: ApiClient): PlaylistItem =
     if (this is PlaylistItem.Media && partial) {
-        PlaylistItem.Media(item.copy(data = api.userLibraryApi.getItem(id).content))
+        PlaylistItem.Media(item.copy(data = api.libraryApi.getItem(id).content))
     } else {
         this
     }

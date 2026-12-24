@@ -1430,7 +1430,7 @@ class PlaybackViewModel
                 return
             }
             viewModelScope.launchIO {
-                val series = BaseItem(api.userLibraryApi.getItem(seriesId).content, false)
+                val series = BaseItem(api.libraryApi.getItem(seriesId).content, false)
                 nextUpSeriesCache = series
                 _state.update { it.copy(nextUpSeries = series) }
             }

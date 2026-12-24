@@ -648,7 +648,7 @@
     <string name="view_options_type_grid">Raster</string>
     <string name="view_options_type_list">Lijst</string>
     <string name="view_options_type_list_compact">Compacte lijst</string>
-    <string name="enter_url_api_key"><![CDATA[Vul URL &amp; API sleutel in]]></string>
+    <string name="enter_url_api_key"><![CDATA[Vul URL & API sleutel in]]></string>
     <string name="api_key">API Sleutel</string>
     <string name="mixer">Mixer</string>
     <string name="album">Album</string>

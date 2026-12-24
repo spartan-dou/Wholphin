@@ -424,10 +424,10 @@ class PlaybackViewModelTests {
                         PlaylistItem.Media(BaseItem(movie2), partial = true),
                     ),
                 )
-            coEvery { mockUserLibraryApi.getItem(playlist.id, any()) } returns
+            coEvery { mockLibraryApi.getItem(playlist.id, any()) } returns
                 successResponse(playlist)
-            coEvery { mockUserLibraryApi.getItem(movie.id, any()) } returns successResponse(movie)
-            coEvery { mockUserLibraryApi.getItem(movie2.id, any()) } returns successResponse(movie2)
+            coEvery { mockLibraryApi.getItem(movie.id, any()) } returns successResponse(movie)
+            coEvery { mockLibraryApi.getItem(movie2.id, any()) } returns successResponse(movie2)
             coEvery {
                 mockPlaylistCreator.createFrom(
                     item = playlist,
@@ -441,14 +441,14 @@ class PlaybackViewModelTests {
 
             val viewModel = createViewModel(Destination.PlaybackList(playlist.id))
 
-            coVerify(exactly = 1) { mockUserLibraryApi.getItem(movie.id, any()) }
-            coVerify(exactly = 0) { mockUserLibraryApi.getItem(movie2.id, any()) }
+            coVerify(exactly = 1) { mockLibraryApi.getItem(movie.id, any()) }
+            coVerify(exactly = 0) { mockLibraryApi.getItem(movie2.id, any()) }
             Assert.assertEquals(queue.items, viewModel.state.value.playlist.items)
 
             viewModel.playNextUp()
             testScheduler.advanceUntilIdle()
 
-            coVerify(exactly = 1) { mockUserLibraryApi.getItem(movie2.id, any()) }
+            coVerify(exactly = 1) { mockLibraryApi.getItem(movie2.id, any()) }
         }
 
     @Test
